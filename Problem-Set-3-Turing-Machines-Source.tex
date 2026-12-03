@@ -1,0 +1,213 @@
+\DocumentMetadata{
+  lang          = en-US,
+  pdfstandard   = {ua-2},
+  tagging       = on,
+  tagging-setup = {math/setup=mathml-SE} 
+}
+\documentclass{article}
+\def\showanswers{0}
+\def\whichlecture{}
+\def\lecturetopic{}
+
+%%%% Setup
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{caption}
+\usepackage{enumerate}
+\usepackage[shortlabels]{enumitem}
+\usepackage[pdftex]{graphicx}
+% \usepackage[scaled]{helvet}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{lstautogobble}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{automata, positioning, arrows}
+\usetikzlibrary{shapes.geometric}
+\usetikzlibrary{calc,shapes.multipart,chains,arrows}
+\tikzstyle{vertex}=[circle,draw=black,minimum size=20pt,inner sep=0pt]
+\tikzstyle{edge} = [draw,thick, ->]
+\tikzstyle{undirected edge} = [draw,thick,-]
+\tikzstyle{weight} = [font=\small]
+
+
+% \renewcommand\familydefault{\sfdefault} 
+% \usepackage[T1]{fontenc}
+
+
+\theoremstyle{definition}
+\newtheorem{exercise}{Exercise}
+\newtheorem{question}{Question}
+
+\newenvironment {solution}
+{
+\begin{tcolorbox}
+}
+{
+\end{tcolorbox}
+}
+%%%%
+\newcommand{\qacc}{q_{\textnormal{accept}}}
+\newcommand{\qrej}{q_{\textnormal{reject}}}
+
+
+\title{Problem Set 3: Turing Machines}
+\author{Daniel Frishberg}
+\date{Cal Poly CSC 3445, Fall 2026}
+
+\begin{document}
+\lstset{upquote=true}
+\setlength\parindent{0em}
+
+\maketitle
+\section{Instructions for Submission}
+The \textbf{regular deadline} for this problem set is \textbf{Thursday, December 3, at 11:59pm.}. The \textbf{late deadline} is \textbf{Friday, December 4, at 11:59pm.} Please upload a PDF or image of your work to Gradescope. Legible handwriting or typing is fine. Please submit \textbf{just your answers, and not the problem set document}.
+
+\section{How to solve/use this problem set}
+All questions are graded on effort.
+
+\section{Required Problems}
+\begin{enumerate}
+    \item  (25 points) Give implementation-level descriptions (not state diagrams) of Turing machines that recognize the following languages:
+    \begin{enumerate}
+       
+
+        \item (12 points)  $\{a^ib^jc^k \mid k = i - j\}$
+
+        \item (13 points)   $\{0^{3^k} \mid k \geq 0\}$
+
+    \end{enumerate}
+    \textit{(Hint: try writing high-level pseudocode for an algorithm, then translate it into implementation-level language.)}
+
+    \item (10 points)  Consider the following TM state diagram from the first lecture on Turing machines (also from Sipser, Example 3.9, Figure 3.10, p. 173:
+    
+    \begin{tikzpicture}[node distance=6.5em]
+        \node[state, initial] (q1) {$q_1$};
+        \node[state, right of=q1] (q8) {$q_8$};
+        \node[state, above of=q8] (q2) {$q_2$};
+        \node[state, below of=q8] (q3) {$q_3$};
+        \node[state, right of=q2] (q4) {$q_4$};
+        \node[state, accepting, right of=q8] (qacc) {$\qacc$};
+        \node[state, right of=q3] (q5) {$q_5$};
+        \node[state, right of=qacc] (q6) {$q_6$};
+        \node[state, right  of=q6] (q7) {$q_7$};
+        \draw (q1) edge[style = ->] node[left, scale=0.8]{$0 \rightarrow x, R$} (q2)
+         (q1) edge[style = ->] node[above, scale=0.8]{$\# \rightarrow R$} (q8)
+         (q1) edge[style = ->] node[left, scale=0.8]{$1\rightarrow x, R$} (q3)
+        
+        (q2) edge[loop above] node[above, scale=0.8]{$0,1\rightarrow R$} (q2)
+        (q2) edge[style = ->] node[above, scale=0.8]{$\#\rightarrow R$} (q4)
+    
+        (q8) edge[loop above] node[above, scale=0.8]{$x\rightarrow R$} (q8)
+        (q8) edge[style = ->] node[above, scale=0.8]{$\_ \rightarrow R$} (qacc)
+    
+        (q3) edge[loop above] node[above, scale=0.8]{$0,1\rightarrow R$} (q3)
+        (q3) edge[style = ->] node[above, scale=0.8]{$\# \rightarrow R$} (q5)
+    
+        (q4) edge[loop above] node[above, scale=0.8]{$x\rightarrow R$} (q4)
+        (q4) edge[style = ->] node[left, scale=0.8]{$0 \rightarrow x, L$} (q6)
+    
+        (q5) edge[loop above] node[above, scale=0.8]{$x\rightarrow R$} (q5)
+        (q5) edge[style = ->] node[right, scale=0.8]{$1 \rightarrow x,L$} (q6)
+    
+        (q6) edge[loop above] node[above, scale=0.8]{$0,1,x\rightarrow L$} (q6)
+        (q6) edge[style = ->] node[above, scale=0.8]{$\# \rightarrow L$} (q7)
+    
+        (q7) edge[loop above] node[above, scale=0.8]{$0,1\rightarrow L$} (q7)
+        (q7) edge[style = ->, bend left=100] node[below, scale=0.8]{$x\rightarrow R$} (q1)
+        ;
+    \end{tikzpicture}    
+
+    Draw the first 10 configurations that this machine goes through when reading the input $1011\#1011$. \textit{(Hint: see bottom of p. 172 for examples of configurations from a different Turing machine).} \textbf{Use the notation from class, where you write the current state to the left of the current tape symbol.}
+
+    \item (15 points)  Give examples of languages that are\dots 
+    \begin{enumerate}
+        \item Context free but not regular
+        \item Decidable but not context free
+        \item TM-recognizable but not decidable
+    \end{enumerate}
+
+    \item (25 points)  In this problem you'll show that the following language is decidable:
+    
+        $COMP_{DFA} = \{\langle M, N\rangle \mid M,N \textnormal{ are DFAs and } L(M) = \overline{L(N)}\}$
+        
+        (Hint: Use the fact that 
+        
+        $EQ_{DFA} = \{\langle B, C\rangle \mid B,C \textnormal{ are DFAs and } L(B) = L(C)\}$
+        
+        is decidable.)
+
+        The outline of the proof is below.
+
+        \textbf{Proof that $COMP_{DFA}$ is decidable:}
+        
+            Let $R$ be a Turing machine that decides the language
+                
+            \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_. (a)
+            
+            The following Turing machine $D$ decides $COMP_{DFA}$.
+                        
+            On input \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ (b):
+
+            \begin{enumerate}
+                \item Let $B = M$.
+                \item Let $C$ be a DFA that recognizes \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ (c)
+                \item Run $R$ on input \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ (d).
+                \item If $R$ accepts, \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ (accept or reject) (e).
+                \item If $R$ rejects, \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+                (accept or reject) (f).
+            \end{enumerate}
+        
+        \textbf{Give your answers to the following:}
+        \begin{enumerate}
+            \item (4 points) What goes in blank (a)?
+            \item (4 points) What goes in blank (b)?
+            \item (5 points) What goes in blank (c)?
+            \item (4 points) What goes in blank (d)?
+            \item (4 points) What goes in blank (e)?
+            \item (4 points) What goes in blank (f)?
+        \end{enumerate}
+
+
+    \item (25 points)   Consider the language 
+        \[S_{TM} = \{\langle M,N\rangle \mid M,N \textnormal{ are TMs and } L(M) \subseteq L(N) \}\]
+        
+
+    In this question you will prove that $S_{TM}$ is undecidable using the fact that $E_{TM}$ (from class) is undecidable.
+
+    The outline of the proof is below.
+
+    \textbf{Proof that $S_{TM}$ is undecidable:}
+    
+        Suppose for a contradiction that some Turing machine $S$ decides the language \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ (a).
+
+        The following Turing machine $D$ decides 
+        
+        $E_{TM} = \{\langle M \rangle \mid M \textnormal{ is a TM and } L(M) = \emptyset\}$.
+
+        On input \_\_\_\_\_\_\_\_\_\_\_\_\_\_ (b):
+
+        \begin{enumerate}
+            \item Let $N$ be a machine such that $L(N) = $ \_\_\_\_\_\_\_\_\_\_\_\_ (c).
+            \item Run $S$ on input \_\_\_\_\_\_\_\_\_\_\_\_ (d).
+            \item If $S$ accepts, \_\_\_\_\_\_\_\_\_\_\_\_ (e).
+            \item If $S$ rejects, \_\_\_\_\_\_\_\_\_\_\_\_ (f).
+        \end{enumerate}
+
+        $D$ decides $E_{TM}$, but we know that $E_{TM}$ is undecidable. This is a contradiction.
+
+   \textbf{Give your answers to the following:}
+    \begin{enumerate}
+        \item (4 points) What goes in blank (a)?
+        \item (4 points) What goes in blank (b)?
+        \item (5 points) What goes in blank (c)?
+        \item (4 points) What goes in blank (d)?
+        \item (4 points) What goes in blank (e)?
+        \item (4 points) What goes in blank (f)?
+    \end{enumerate}
+\end{enumerate}
+
+
+\end{document}
+
