@@ -201,5 +201,32 @@ That is, assume for a contradiction that a Turing machine $D$ exists that decide
 
 \item Is $HALTCAT_{TM}$ co-TM-recognizable? Why or why not? (Just a short justification, no full proof needed.)
 
+
+
+\begin{solution}
+    \textbf{Author:} Nolan Knievel
+
+    No. $HALTCAT_{TM}$ is TM-recognizable, since a TM can simulate $M$ on $wx$ and accept if the simulation halts. If $HALTCAT_{TM}$ were also co-TM-recognizable, then both it and its complement would be TM-recognizable, which would make it decidable. But we showed that it is undecidable, so it therefore cannot be co-TM-recognizable.
+    
+    \vspace{0.5cm}
+    
+    Intuitively this makes sense. The complement of $HALTCAT_{TM}$ is:
+    
+\[
+\begin{aligned}
+\overline{HALTCAT_{TM}} = \{\langle M, w, x \rangle \mid\;
+  & M \textnormal{ is a TM and } \\
+  & M \textnormal{ does NOT halt on the string } wx \}
+\end{aligned}
+\]    For this to be TM-recognizable, a TM would have to accept all strings that do not halt. 
+
+        
+    \vspace{0.5cm}
+
+
+    \textbf{Outside sources:} None for the answer's content. I used gen AI (Claude Sonnet) to convert a photo of my hand-written solution to Latex. 
+\end{solution}
+
+
 \end{enumerate}
 \end{document}
