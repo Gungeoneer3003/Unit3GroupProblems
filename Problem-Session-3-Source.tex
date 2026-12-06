@@ -87,7 +87,7 @@ itria/.style={
 
 \title{Unit 3 Group Problem Session}
 \author{Daniel Frishberg \\
-    Chris Amey, Robert Cruz, Nolan Knievel, Omar Colmenares Garcia, and Uriel Hernandez-Vega}
+    Chris Amey, Robert Cruz, Nolan Knievel,\\ Omar Colmenares Garcia, and Uriel Hernandez-Vega}
 \date{Cal Poly CSC 3445, Fall 2026}
 
 \begin{document}
@@ -152,14 +152,16 @@ We will prove that $S_{DFA}$ is decidable.
 Here is a TM $D'$ that decides $S_{DFA}$:
 \textbf{(Fill in the blanks below.)}
 
-On input \_\_\_\_\_\_\_\_\_\_\_\_ (4 points):
+On input \_\_\_\_\_ <M, N> where M and N are DFAs \_\_\_\_\_\_\_ (4 points):
 \begin{enumnum}
 \item Construct a DFA $B$ that recognizes the language \\\\
-\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+\_\_\_\_\_\_\_  $L(M) \cap \overline{L(N)}$     \_\_\_\_\_\_\_\_
 \textbf{(fill this in)}.\\
+\item Run D on <B>
+\item If D accept, accepct
+\item if D reject, reject
 \end{enumnum}
 
-\textbf{Fill in the rest of the proof.}
 
 \item Let $\Sigma = \{0, 1\}$. Consider the language
 
