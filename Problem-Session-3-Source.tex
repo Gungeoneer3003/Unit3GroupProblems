@@ -1,0 +1,185 @@
+\DocumentMetadata{
+  lang          = en-US,
+  pdfstandard   = {ua-2},
+  tagging       = on,
+  tagging-setup = {math/setup=mathml-SE} 
+}
+\documentclass{article}
+\def\showanswers{0}
+\def\whichlecture{}
+\def\lecturetopic{}
+
+% \documentclass{article}
+\usepackage{caption}
+\usepackage[pdftex]{graphicx}
+\usepackage{listings}
+\usepackage{tikz}
+\usepackage{tikz-qtree}
+\usetikzlibrary{arrows,automata}
+\usetikzlibrary{shapes.geometric}
+\usetikzlibrary{calc,shapes.multipart,chains,arrows}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+% \usepackage{enumerate}
+% \usepackage{enumitem}
+\usepackage{multicol}
+% \usepackage{algorithmic}
+\usepackage{algorithm,caption}
+\usepackage[noend]{algpseudocode}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{cleveref}
+\usepackage[shortlabels]{enumitem}
+\usepackage{version}
+\usepackage{listings, lstautogobble}
+\usepackage{tcolorbox}
+\usepackage{wrapfig}
+
+\usepackage{amsmath}
+% \usepackage[scaled]{helvet}
+% \renewcommand\familydefault{\sfdefault} 
+% \usepackage[T1]{fontenc}
+
+
+\lstset {
+    language=C++,
+    backgroundcolor=\color{white!5}, % set backgroundcolor
+    basicstyle=\footnotesize,% basic font setting
+    autogobble = true,
+}
+
+\tikzstyle{vertex}=[circle,draw=black,minimum size=20pt,inner sep=0pt]
+\tikzstyle{edge} = [draw,thick]
+\tikzstyle{weight} = [font=\small]
+
+
+
+\theoremstyle{definition}
+\newtheorem{exercise}{Exercise}%[section]
+\newtheorem{question}{Question}%[section]
+
+
+%% For use with balanced BSTs
+\tikzset{
+itria/.style={
+  draw,dashed,shape border uses incircle,
+  isosceles triangle,shape border rotate=90,yshift=-1.45cm}}
+
+\newenvironment {solution}
+{
+\begin{tcolorbox}
+}
+{
+\end{tcolorbox}
+}
+
+
+
+\newcommand{\qacc}{q_{\textnormal{accept}}}
+\newcommand{\qrej}{q_{\textnormal{reject}}}
+
+\newlist{enumnum}{enumerate}{3}
+
+\setlist[enumnum, 1]
+{label=\arabic*.}
+
+
+\title{Unit 3 Group Problem Session}
+\author{Daniel Frishberg \\
+    Chris Amey, Robert Cruz, Nolan Knievel, Omar Colmenares Garcia, and Uriel Hernandez-Vega}
+\date{Cal Poly CSC 3445, Fall 2026}
+
+\begin{document}
+\lstset{upquote=true}
+\setlength\parindent{0em}
+
+\maketitle
+
+\section{Instructions}
+Solve these problems together, in a group of four.
+
+Each team member will write up the solution to one of the questions.
+
+Submit your solutions to Gradescope (more instructions to follow in Canvas). You will need to provide:
+
+\begin{itemize}
+    \item The names of all team members
+    \item Your solutions to the problems, indicating who wrote up each solution.
+    \item \textbf{You may consult generative AI tools and other sources, but do not use them to write your solutions.}
+    \item Cite any external sources or tools used and you used them, or indicate that you did not use any. \textbf{This part is required.}
+\end{itemize}
+
+\pagebreak
+
+\section{Questions}
+\begin{enumerate}
+\item Let
+    
+    $L = \{u\#v \mid u\in \{0,1\}^* \textnormal{ and v results from swapping 0's with 1's in } u\}$.
+
+    (For example, $w = 0111\#1000 \in L_2$ since $w = uv$ where $u = 0111$ and $v = 1000$ results from swapping the 0's and 1's in $u$. Similarly $01000\#10111 \in L_2$.) 
+
+    Draw the state diagram of a Turing machine $M$ that recognizes (and decides) $L$. 
+
+\item Let $\Sigma$ be the lowercase English alphabet.
+
+Consider the language
+\[
+    S_{DFA} = \{\langle M, N \rangle \mid M,N  \textnormal{ are DFAs and } L(M) \subseteq L(N) \}
+\]
+
+Recall that the language
+\[
+    E_{DFA} = \{\langle B \rangle \} \mid B \textnormal{ is a DFA and } L(B) = \emptyset\} 
+\]
+is decidable. 
+
+We will prove that $S_{DFA}$ is decidable.
+
+\textbf{The following observation will help you in the proof:}
+    
+    
+    Given two DFAs $M$ and $N$, $L(M) \subseteq L(N)$ if and only if
+    
+    \[L(M)~\cap~\overline{L(N)} = \emptyset\]
+
+\textbf{Fill in the proof below} that $S_{DFA}$ \textbf{is decidable}.
+
+
+\textbf{Proof}: Let $D$ be a TM that decides $E_{DFA}$.
+
+Here is a TM $D'$ that decides $S_{DFA}$:
+\textbf{(Fill in the blanks below.)}
+
+On input \_\_\_\_\_\_\_\_\_\_\_\_ (4 points):
+\begin{enumnum}
+\item Construct a DFA $B$ that recognizes the language \\\\
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+\textbf{(fill this in)}.\\
+\end{enumnum}
+
+\textbf{Fill in the rest of the proof.}
+
+\item Let $\Sigma = \{0, 1\}$. Consider the language
+
+\[
+    HALTCAT_{TM} = \{\langle M, w, x \rangle \mid M \textnormal{ is a TM and } M \textnormal{ halts on the string } wx \}
+\]
+
+Prove that $HALTCAT_{TM}$ is undecidable, using the fact that
+
+\[HALT_{TM} = \{\langle M,w \rangle \mid M \textnormal{ is a TM and M halts on } w \}
+\] 
+is undecidable. 
+
+That is, assume for a contradiction that a Turing machine $D$ exists that decides $HALTCAT_{TM}$, and create a Turing machine $D'$ that decides $HALT_{TM}$.
+
+
+
+
+
+\item Is $HALTCAT_{TM}$ co-TM-recognizable? Why or why not? (Just a short justification, no full proof needed.)
+
+\end{enumerate}
+\end{document}
