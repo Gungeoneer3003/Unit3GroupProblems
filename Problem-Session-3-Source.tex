@@ -86,7 +86,7 @@ itria/.style={
 
 
 \title{Unit 3 Group Problem Session}
-\author{Daniel Frishberg \\
+\author{Professor Daniel Frishberg \\
     Chris Amey, Robert Cruz, Nolan Knievel,\\ Omar Colmenares Garcia, and Uriel Hernandez-Vega}
 \date{Cal Poly CSC 3445, Fall 2026}
 
@@ -175,8 +175,26 @@ Prove that $HALTCAT_{TM}$ is undecidable, using the fact that
 \] 
 is undecidable. 
 
-That is, assume for a contradiction that a Turing machine $D$ exists that decides $HALTCAT_{TM}$, and create a Turing machine $D'$ that decides $HALT_{TM}$.
+That is, assume for a contradiction that a Turing machine $D$ exists that decides $HALTCAT_{TM}$, and create a Turing machine $D'$ that decides $HALT_{TM}$. The following Turing machine 
 
+\begin{solution}
+    \textbf{Author:} Chris Amey
+
+    \vspace{0.5cm}
+
+    \textbf{Proof:} \\
+    Suppose for contradiction that $D$ is a Turing machine that decides the language $HALTCAT_{TM}$. \\
+    Let $D'$ then be a Turing machine that decides the language $HALTCAT_{TM}$ and $x = \epsilon$. \\
+    Run $D'$ on input $\langle M, w \rangle$, where $M$ is a Turing machine and $w$ is a string. \\
+    If $D'$ accepts, then \textbf{accept}. \\
+    If $D'$ rejects, then \textbf{reject}. \\
+
+    Because $w\epsilon = w$, $D'$ decides $HALT_{TM}$, but we know that $HALT_{TM}$ is undecidable. This is a contradiction.
+
+    \vspace{0.5cm}
+
+    \textbf{Outside sources:} A bit of help from Professor Frishberg contributed to solving this problem. No other outside source or any AI agent was used in the solving or writing of this problem.
+\end{solution}
 
 
 
