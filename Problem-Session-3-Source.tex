@@ -120,7 +120,61 @@ Submit your solutions to Gradescope (more instructions to follow in Canvas). You
 
     (For example, $w = 0111\#1000 \in L_2$ since $w = uv$ where $u = 0111$ and $v = 1000$ results from swapping the 0's and 1's in $u$. Similarly $01000\#10111 \in L_2$.) 
 
-    Draw the state diagram of a Turing machine $M$ that recognizes (and decides) $L$. 
+    Draw the state diagram of a Turing machine $M$ that recognizes (and decides) $L$.
+    \begin{solution}
+    \textbf{Author:} Omar Colmenares Garcia
+
+    \begin{center}
+    \resizebox{\linewidth}{!}{%
+    \begin{tikzpicture}[
+        >=stealth,
+        state/.append style={minimum size=9mm, inner sep=1pt, font=\small},
+        every edge/.append style={draw, ->},
+        tm label/.style={font=\small, inner sep=2.5pt},
+        initial text={start},
+        initial distance=8mm
+    ]
+        \node[state, initial] (q0) at (0,0) {$q_0$};
+        \node[state] (q1) at (2.75,2.35) {$q_1$};
+        \node[state] (q2) at (5.55,2.35) {$q_2$};
+        \node[state] (q3) at (2.75,-2.35) {$q_3$};
+        \node[state] (q4) at (5.55,-2.35) {$q_4$};
+        \node[state] (q5) at (8.35,0) {$q_5$};
+        \node[state] (q6) at (11.1,0) {$q_6$};
+        \node[state] (q7) at (2.75,0) {$q_7$};
+        \node[state, accepting, minimum size=15mm]
+            (accept) at (5.55,0) {$q_{\mathrm{accept}}$};
+
+        \path
+            (q0) edge node[tm label, above left] {$0\to x,R$} (q1)
+                 edge node[tm label, below left] {$1\to x,R$} (q3)
+                 edge node[tm label, above] {$\#\to R$} (q7)
+            (q1) edge[loop above] node[tm label] {$0,1\to R$} (q1)
+                 edge node[tm label, above] {$\#\to R$} (q2)
+            (q2) edge[loop above] node[tm label] {$x\to R$} (q2)
+                 edge node[tm label, above right] {$1\to x,L$} (q5)
+            (q3) edge[loop above] node[tm label] {$0,1\to R$} (q3)
+                 edge node[tm label, above] {$\#\to R$} (q4)
+            (q4) edge[loop above] node[tm label] {$x\to R$} (q4)
+                 edge node[tm label, below right] {$0\to x,L$} (q5)
+            (q5) edge[loop above] node[tm label] {$0,1,x\to L$} (q5)
+                 edge node[tm label, above] {$\#\to L$} (q6)
+            (q6) edge[loop above] node[tm label] {$0,1\to L$} (q6)
+            (q7) edge[loop above] node[tm label] {$x\to R$} (q7)
+                 edge node[tm label, above] {$\sqcup\to R$} (accept);
+
+        \draw[->] (q6.280)
+            .. controls (11.85,-4.75) and (-0.75,-4.75) ..
+            node[tm label, midway, below] {$x\to R$} (q0.260);
+    \end{tikzpicture}%
+    }
+    \end{center}
+
+    All omitted transitions lead to the halting reject state.
+
+    \textbf{Outside sources:} I used ChatGPT/Codex to convert my handwritten diagram to TikZ/Latex.
+\end{solution}
+    
 
 \item Let $\Sigma$ be the lowercase English alphabet.
 
